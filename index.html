@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>ICU 72h Onion Mock</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+body{
+  margin:0;
+  background:#0b1a2a;
+  color:#eaeef3;
+  font-family:system-ui, sans-serif;
+}
+
+h1{
+  padding:10px;
+  font-size:18px;
+}
+
+#topbar{
+  display:flex;
+  gap:8px;
+  padding:8px;
+}
+
+button{
+  padding:6px 10px;
+  background:#3a7afe;
+  border:none;
+  color:white;
+  border-radius:6px;
+  font-size:13px;
+}
+
+#board{
+  display:flex;
+  gap:16px;
+  padding:16px;
+}
+
+.onion{
+  width:140px;
+  background:#223;
+  border-radius:12px;
+  padding:8px;
+}
+
+.label{
+  text-align:center;
+  margin-bottom:6px;
+  font-weight:bold;
+}
+
+.bulb{
+  width:100%;
+  height:120px;
+  background:#ddd;
+  border-radius:50% 50% 45% 45%;
+  position:relative;
+  overflow:hidden;
+}
+
+.layer{
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,0.9);
+  transition:clip-path 0.4s, background 0.4s;
+}
+
+.layer.thick{ background:rgba(255,200,120,0.9); }
+.layer.overdue{ background:rgba(255,120,120,0.95); }
+
+.progress{
+  font-size:12px;
+  text-align:center;
+  margin-top:6px;
+}
+
+.peelBtn{
+  width:100%;
+  margin-top:6px;
+  padding:6px;
+  background:#5ca0ff;
+  border:none;
+  border-radius:6px;
+  font-size:12px;
+}
+
+.peelBtn:disabled{
+  background:#555;
+}
+
+#hud{
+  font-size:12px;
+  padding:8px;
+  white-space:pre;
+  max-height:140px;
+  overflow:auto;
+  border-top:1px dashed #555;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ICU 72時間管理アプリ（Onion UI Mock）</h1>
+
+<div id="topbar">
+  <button id="cameraBtn">📷 Camera</button>
+  <button id="csvBtn">📄 Export CSV</button>
+</div>
+
+<div id="board"></div>
+<div id="hud"></div>
+
+<script>
+const today = new Date().toISOString().slice(0,10);
+const hud = document.getElementById("hud");
+const logs = [];
+const records = [];
+
+const patients = [
+  {id:"A", time:5},
+  {id:"B", time:12},
+  {id:"C", time:18},
+  {id:"D", time:25},
+  {id:"E", time:32}
